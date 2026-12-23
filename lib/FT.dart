@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4F46E5)),
         useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF4F6FA), // พื้นหลังสีเทาอมฟ้าอ่อน ดูสะอาดตา
+        scaffoldBackgroundColor: const Color(0xFFF4F6FA),
       ),
       home: const MenuPage(),
     );
@@ -40,13 +40,12 @@ class MenuPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // การ์ดเมนูสำหรับกดเข้าหน้าคำนวณ
             Card(
               elevation: 0,
               color: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(24),
-                side: BorderSide(color: Colors.grey.shade200), // ขอบบางๆ สไตล์โมเดิร์น
+                side: BorderSide(color: Colors.grey.shade200),
               ),
               child: InkWell(
                 borderRadius: BorderRadius.circular(24),
@@ -63,7 +62,7 @@ class MenuPage extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF4F46E5).withOpacity(0.1),
+                          color: const Color(0xFF4F46E5).withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(18),
                         ),
                         child: const Icon(Icons.straighten_rounded, size: 34, color: Color(0xFF4F46E5)),
@@ -153,7 +152,6 @@ class _Calculate1PageState extends State<Calculate1Page> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // 1. การ์ดแสดงผลลัพธ์ (ไล่เฉดสีน้ำเงิน-ม่วงครามทันสมัย)
             Container(
               padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 20),
               decoration: BoxDecoration(
@@ -165,7 +163,7 @@ class _Calculate1PageState extends State<Calculate1Page> {
                 borderRadius: BorderRadius.circular(28),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xFF4F46E5).withOpacity(0.25),
+                    color: const Color(0xFF4F46E5).withValues(alpha: 0.25),
                     blurRadius: 16,
                     offset: const Offset(0, 8),
                   ),
@@ -198,8 +196,6 @@ class _Calculate1PageState extends State<Calculate1Page> {
               ),
             ),
             const SizedBox(height: 24),
-
-            // 2. กล่องกรอกข้อมูลและปุ่มกด
             Card(
               elevation: 0,
               color: Colors.white,
@@ -234,8 +230,6 @@ class _Calculate1PageState extends State<Calculate1Page> {
                       ),
                     ),
                     const SizedBox(height: 20),
-
-                    // ปุ่มคำนวณ
                     ElevatedButton.icon(
                       onPressed: calculate,
                       icon: const Icon(Icons.calculate_rounded),
@@ -249,8 +243,6 @@ class _Calculate1PageState extends State<Calculate1Page> {
                       ),
                     ),
                     const SizedBox(height: 10),
-
-                    // ปุ่มล้างค่า
                     TextButton.icon(
                       onPressed: reset,
                       icon: const Icon(Icons.refresh_rounded, size: 20),
